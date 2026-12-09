@@ -418,9 +418,14 @@ function mountTestDeck() {
         collapseBtn.addEventListener('click', () => {
             const isHidden = bodyEl.classList.toggle('hidden');
             collapseBtn.textContent = isHidden ? 'Test Faults' : 'Hide';
+            if (!isHidden) {
+                bodyEl.classList.remove('pf-reveal');
+                void bodyEl.offsetWidth;
+                bodyEl.classList.add('pf-reveal');
+            }
             dock.className = isHidden
-                ? 'fixed bottom-4 right-4 z-50 w-auto rounded-lg border border-borderSubtle bg-surface px-3 py-2 font-sans'
-                : 'fixed bottom-4 right-4 z-50 w-80 rounded-lg border border-borderSubtle bg-surface p-3 font-sans';
+                ? 'fixed bottom-4 right-4 z-50 w-auto rounded-xl border border-borderSubtle bg-surface px-3.5 py-2 font-sans'
+                : 'fixed bottom-4 right-4 z-50 w-80 rounded-xl border border-borderSubtle bg-surface p-3.5 font-sans';
         });
     }
 

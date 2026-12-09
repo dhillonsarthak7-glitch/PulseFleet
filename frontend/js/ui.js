@@ -45,9 +45,9 @@ function formatMetricValue(key, value) {
 }
 
 function getCardBorderClass(status) {
-    if (status === 'CRITICAL') return 'border-red-300 border-l-4 border-l-red-600 shadow-sm';
-    if (status === 'WARNING') return 'border-amber-300 border-l-4 border-l-amber-500 shadow-sm';
-    return 'border-slate-200 border-l-4 border-l-emerald-500 shadow-sm hover:shadow-md transition-shadow';
+    if (status === 'CRITICAL') return 'border-red-300 border-l-4 border-l-red-600 shadow-sm hover:-translate-y-0.5 hover:shadow-md';
+    if (status === 'WARNING') return 'border-amber-300 border-l-4 border-l-amber-500 shadow-sm hover:-translate-y-0.5 hover:shadow-md';
+    return 'border-slate-200/90 border-l-4 border-l-emerald-500 shadow-sm hover:-translate-y-0.5 hover:shadow-md';
 }
 
 function getValueColorClass(status) {
@@ -469,7 +469,13 @@ function initPageTabs() {
                     : 'rounded-lg border border-borderSubtle bg-surface px-3.5 py-2 text-xs font-medium text-textSecondary hover:text-textPrimary hover:bg-canvas transition cursor-pointer';
             });
             document.querySelectorAll(`[data-pf-panel][data-pf-group="${group}"]`).forEach((p) => {
-                p.classList.toggle('hidden', p.dataset.pfPanel !== targetId);
+                const isTarget = p.dataset.pfPanel === targetId;
+                p.classList.toggle('hidden', !isTarget);
+                if (isTarget) {
+                    p.classList.remove('pf-reveal');
+                    void p.offsetWidth;
+                    p.classList.add('pf-reveal');
+                }
             });
             window.dispatchEvent(new Event('resize'));
         });

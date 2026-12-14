@@ -150,3 +150,7 @@ Open **`http://127.0.0.1:8080/twin.html`** (or use the hosted Render link above)
 ## License & Disclosures
 - Licensed under the [MIT License](LICENSE).
 - See [DISCLOSURES.md](DISCLOSURES.md) for synthetic data, Groq AI, AI coding assistant, and third-party library disclosures.
+
+Contributors :
+1. Sarthak Dhillon
+2. Prakhar Dubey
